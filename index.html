@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/halweat-store/">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="نظام ويب متكامل لإدارة مخزن الحلويات والمبيعات والصرفيات والديون والإحصائيات">
+  <meta name="theme-color" content="#0EA5E9">
+
+  <!-- iOS / PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مخزن الحلويات">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>مخزن الحلويات • نظام المبيعات والمخزن</title>
+
+  <!-- Early connection hints: start TLS handshake to Supabase & CDN immediately -->
+  <link rel="dns-prefetch" href="https://nidmcibzcuoeudyzhzxw.supabase.co">
+  <link rel="preconnect" href="https://nidmcibzcuoeudyzhzxw.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="flutter_bootstrap.15c3ab85.js" as="script">
+  <link rel="preload" href="assets_15c3ab85/assets/FontManifest.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets_15c3ab85/assets/AssetManifest.bin.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets_15c3ab85/assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <script>
+    (function () {
+      try {
+        var h = document.head;
+        function add(rel, href, asType, cross) {
+          var l = document.createElement('link');
+          l.rel = rel;
+          l.href = href;
+          if (asType) l.as = asType;
+          if (cross) l.crossOrigin = 'anonymous';
+          h.appendChild(l);
+        }
+        var isBlink = navigator.vendor === 'Google Inc.' || navigator.userAgent.indexOf('Edg/') !== -1;
+        var hasWasmGC = false;
+        try {
+          hasWasmGC = typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]));
+        } catch (_) {}
+        var cdn = 'https://www.gstatic.com/flutter-canvaskit/af7e796e161ae0bb1ff0758c71a7105418bd9ded/';
+        if (isBlink && hasWasmGC) {
+          add('modulepreload', 'main.15c3ab85.mjs', null, false);
+          add('preload', 'main.15c3ab85.wasm', 'fetch', true);
+          add('modulepreload', cdn + 'skwasm.js', null, true);
+          add('preload', cdn + 'skwasm.wasm', 'fetch', true);
+        } else {
+          add('preload', 'main.15c3ab85.js', 'script', false);
+          add('modulepreload', cdn + 'canvaskit.js', null, true);
+          add('preload', cdn + 'canvaskit.wasm', 'fetch', true);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F6FAFF;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    .loading-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 14px;
+      color: #0284C7;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3.5px solid #E0F2FE;
+      border-top-color: #0EA5E9;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- Early Supabase Single-Request Bootstrap Prefetch: runs IN PARALLEL while Flutter downloads -->
+  <script>
+    (function () {
+      try {
+        var SUPABASE_URL = 'https://nidmcibzcuoeudyzhzxw.supabase.co';
+        var SUPABASE_KEY = 'sb_publishable_6DyFPE4Ct7E5IZocB7JKDQ_IJyAi-Bm';
+
+        var authToken = SUPABASE_KEY;
+        try {
+          var raw = window.localStorage.getItem('sb-nidmcibzcuoeudyzhzxw-auth-token');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var session = parsed && parsed.currentSession ? parsed.currentSession : parsed;
+            var token = session && session.access_token;
+            var exp = session && session.expires_at;
+            if (token && (!exp || exp > Math.floor(Date.now() / 1000) + 30)) {
+              authToken = token;
+            }
+          }
+        } catch (_) {}
+
+        var headers = {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + authToken,
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        };
+        var base = SUPABASE_URL + '/rest/v1/';
+
+        // Path 1 (1 single HTTP request for ALL 8 tables — zero duplicate Phase-2 fetches!)
+        var promise = fetch(base + 'rpc/get_store_bootstrap', {
+          method: 'POST',
+          headers: headers,
+          credentials: 'omit',
+          body: JSON.stringify({ p_sales_limit: 500, p_movements_limit: 150 })
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (data) {
+          if (data && typeof data === 'object' && Array.isArray(data.products)) {
+            return JSON.stringify({ __rpcBootstrap: true, payload: data });
+          }
+          throw new Error('Invalid bootstrap payload');
+        }).catch(function () {
+          // Fallback: slim 6-table core fetch if RPC is ever unavailable
+          function getJson(path) {
+            return fetch(base + path, { headers: headers, credentials: 'omit' })
+              .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+              });
+          }
+          return Promise.all([
+            getJson('categories?select=id,user_id,name,color_value,icon_code,created_at&order=name.asc'),
+            getJson('products?select=id,user_id,name,sku,category_id,unit,units_per_carton,purchase_price,wholesale_price,retail_price,stock_qty,min_stock,expiry_date,notes,is_active,created_at,updated_at,categories(name)&is_active=eq.true&order=name.asc'),
+            getJson('parties?select=id,type,name,phone,address,notes,balance,created_at&order=balance.desc,name.asc'),
+            getJson('sales?select=id,invoice_number,party_id,customer_name,price_mode,subtotal,discount,total_amount,total_cost,paid_amount,remaining_amount,payment_type,status,returned_amount,returned_cost,notes,created_at,sale_items(id,sale_id,product_id,product_name,unit,quantity,returned_qty,unit_price,cost_price,line_total)&order=created_at.desc,id.desc&limit=30'),
+            getJson('expenses?select=id,title,category,amount,notes,expense_date,created_at&order=expense_date.desc,id.desc&limit=50'),
+            getJson('store_settings?select=user_id,store_name,store_phone,store_address,invoice_footer,currency_symbol,currency_name,decimal_digits,expiry_alert_days&order=updated_at.desc&limit=1').catch(function () { return []; })
+          ]).then(function (res) {
+            return JSON.stringify({
+              categories: res[0],
+              products: res[1],
+              parties: res[2],
+              sales: res[3],
+              expenses: res[4],
+              settings: Array.isArray(res[5]) && res[5].length > 0 ? res[5][0] : null
+            });
+          }).catch(function () {
+            return null;
+          });
+        });
+
+        window.__halweatConsumePrefetch = function () {
+          if (!promise) return Promise.resolve(null);
+          var p = promise;
+          promise = null;
+          return p;
+        };
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="loading-wrap" id="app-loader">
+    <div class="spinner"></div>
+    <div style="font-weight: 700; font-size: 16px;">جاري تشغيل نظام مخزن الحلويات...</div>
+  </div>
+  <script src="flutter_bootstrap.15c3ab85.js" async></script>
+</body>
+</html>
