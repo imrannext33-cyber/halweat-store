@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://nidmcibzcuoeudyzhzxw.supabase.co" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="flutter_bootstrap.0611d3b9.js" as="script">
-  <link rel="preload" href="assets_0611d3b9/assets/FontManifest.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets_0611d3b9/assets/AssetManifest.bin.json" as="fetch" crossorigin>
-  <link rel="preload" href="assets_0611d3b9/assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <link rel="preload" href="flutter_bootstrap.262eba70.js" as="script">
+  <link rel="preload" href="assets_262eba70/assets/FontManifest.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets_262eba70/assets/AssetManifest.bin.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets_262eba70/assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
   <script>
     (function () {
       try {
@@ -49,12 +49,12 @@
         } catch (_) {}
         var cdn = 'https://www.gstatic.com/flutter-canvaskit/af7e796e161ae0bb1ff0758c71a7105418bd9ded/';
         if (isBlink && hasWasmGC) {
-          add('modulepreload', 'main.0611d3b9.mjs', null, false);
-          add('preload', 'main.0611d3b9.wasm', 'fetch', true);
+          add('modulepreload', 'main.262eba70.mjs', null, false);
+          add('preload', 'main.262eba70.wasm', 'fetch', true);
           add('modulepreload', cdn + 'skwasm.js', null, true);
           add('preload', cdn + 'skwasm.wasm', 'fetch', true);
         } else {
-          add('preload', 'main.0611d3b9.js', 'script', false);
+          add('preload', 'main.262eba70.js', 'script', false);
           add('modulepreload', cdn + 'canvaskit.js', null, true);
           add('preload', cdn + 'canvaskit.wasm', 'fetch', true);
         }
@@ -150,7 +150,7 @@
             getJson('categories?select=id,user_id,name,color_value,icon_code,created_at&order=name.asc'),
             getJson('products?select=id,user_id,name,sku,category_id,unit,units_per_carton,purchase_price,wholesale_price,retail_price,stock_qty,min_stock,expiry_date,notes,is_active,created_at,updated_at,categories(name)&is_active=eq.true&order=name.asc'),
             getJson('parties?select=id,type,name,phone,address,notes,balance,created_at&order=balance.desc,name.asc'),
-            getJson('sales?select=id,invoice_number,party_id,customer_name,price_mode,subtotal,discount,total_amount,total_cost,paid_amount,remaining_amount,payment_type,status,returned_amount,returned_cost,notes,created_at,sale_items(id,sale_id,product_id,product_name,unit,quantity,returned_qty,unit_price,cost_price,line_total)&order=created_at.desc,id.desc&limit=30'),
+            getJson('sales?select=id,invoice_number,party_id,customer_name,price_mode,subtotal,discount,total_amount,total_cost,paid_amount,remaining_amount,payment_type,status,returned_amount,returned_cost,notes,created_at,settled_statement,settled_at,sale_items(id,sale_id,product_id,product_name,unit,quantity,returned_qty,unit_price,cost_price,line_total)&order=created_at.desc,id.desc&limit=30'),
             getJson('expenses?select=id,title,category,amount,notes,expense_date,created_at&order=expense_date.desc,id.desc&limit=50'),
             getJson('store_settings?select=user_id,store_name,store_phone,store_address,invoice_footer,currency_symbol,currency_name,decimal_digits,expiry_alert_days&order=updated_at.desc&limit=1').catch(function () { return []; })
           ]).then(function (res) {
@@ -182,6 +182,6 @@
     <div class="spinner"></div>
     <div style="font-weight: 700; font-size: 16px;">جاري تشغيل نظام مخزن الحلويات...</div>
   </div>
-  <script src="flutter_bootstrap.0611d3b9.js" async></script>
+  <script src="flutter_bootstrap.262eba70.js" async></script>
 </body>
 </html>
